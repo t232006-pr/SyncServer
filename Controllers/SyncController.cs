@@ -15,10 +15,10 @@ public class SyncController : ControllerBase
         => await PushGeneric(_db.Dicts, items);
 
     [HttpGet("pull/dict")]
-    public async Task<IActionResult> PullDict([FromQuery] DateTime since)
+    public async Task<IActionResult> PullDict([FromQuery] uint DBID, DateTime since)
     {
         var result = await _db.Dicts
-            .Where(x => x.Modification_Time > since )
+            .Where(x => x.Modification_Time > since && x.DBID==DBID)
             .ToListAsync();
         return Ok(result);
     }
@@ -27,10 +27,10 @@ public class SyncController : ControllerBase
         => await PushGeneric(_db.Topics, items);
 
     [HttpGet("pull/topic")]
-    public async Task<IActionResult> PullTopic([FromQuery] DateTime since)
+    public async Task<IActionResult> PullTopic([FromQuery] uint DBID, DateTime since)
     {
         var result = await _db.Topics
-            .Where(x => x.Modification_Time > since)
+            .Where(x => x.Modification_Time > since && x.DBID==DBID)
             .ToListAsync();
         return Ok(result);
     }
