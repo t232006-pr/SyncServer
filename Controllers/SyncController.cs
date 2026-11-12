@@ -42,7 +42,7 @@ public class SyncController : ControllerBase
     {
         foreach (var incoming in items)
         {
-            var existing = await set.FindAsync(incoming.DBID, incoming.Modification_Time);
+            var existing = await set.FindAsync(incoming.DBID, incoming.Modification_Time, incoming.Name);
 
             if (existing is null)
             {

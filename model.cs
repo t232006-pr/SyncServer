@@ -2,6 +2,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace SyncServer
 {
@@ -9,6 +10,7 @@ namespace SyncServer
     {
         public int DBID { get; set; }
         public DateTime? Modification_Time { get; set; }
+        public string Name { get; set; }
         public bool IsDeleted { get; set; }
 
     };
@@ -17,7 +19,9 @@ namespace SyncServer
     public class Dict : ISyncTables
     {
         public int DBID { get; set; }
-        public string Word { get; set; } = string.Empty;
+        [Column("Word")]
+        [JsonPropertyName("Word")]
+        public string Name { get; set; } = string.Empty; //Word
         public string Translation { get; set; } = string.Empty;
         public string? TopicName { get; set; }
 
@@ -26,6 +30,7 @@ namespace SyncServer
         public DateOnly DateRec { get; set; }
 
         [Column("Score")]
+        [JsonPropertyName("Score")]
         public byte Grade { get; set; }
         public bool Usersel { get; set; }
         public bool Phrase { get; set; }

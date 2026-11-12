@@ -6,7 +6,7 @@ namespace SyncServer
     {
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Dict>().HasKey(d => new { d.DBID, d.Modification_Time });
+            modelBuilder.Entity<Dict>().HasKey(d => new { d.DBID, d.Modification_Time, d.Name });
             modelBuilder.Entity<Topic>().HasKey(d => new { d.DBID, d.Modification_Time });
 
         }

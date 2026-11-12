@@ -30,12 +30,18 @@ namespace SyncServer.Migrations
                     b.Property<DateTime>("Modification_Time")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("text")
+                        .HasColumnName("Word")
+                        .HasAnnotation("Relational:JsonPropertyName", "Word");
+
                     b.Property<DateOnly>("DateRec")
                         .HasColumnType("date");
 
                     b.Property<byte>("Grade")
                         .HasColumnType("smallint")
-                        .HasColumnName("Score");
+                        .HasColumnName("Score")
+                        .HasAnnotation("Relational:JsonPropertyName", "Score");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
@@ -59,11 +65,7 @@ namespace SyncServer.Migrations
                     b.Property<bool>("Usersel")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Word")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("DBID", "Modification_Time");
+                    b.HasKey("DBID", "Modification_Time", "Name");
 
                     b.HasIndex("Modification_Time");
 

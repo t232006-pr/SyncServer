@@ -1,6 +1,60 @@
 @SyncServer_HostAddress = http://localhost:5024
 
-GET {{SyncServer_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{SyncServer_HostAddress}}/api/sync/push/dict
+Content-Type: application/json
+[
+    {
+        "DBID": 21232,
+        "Word": "(про~)",
+        "Translation": "through",
+        "TopicName": "temp",
+        "DateRec": "2026-11-07",
+        "Score": 0,
+        "Usersel": true,
+        "Phrase": false,
+        "Relevation": 2,
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-12T00:16:17Z"
+    },
+    {
+        "DBID": 21232,
+        "Word": "выяснить",
+        "Translation": "find out",
+        "TopicName": "temp",
+        "DateRec": "2026-11-07",
+        "Score": 0,
+        "Usersel": true,
+        "Phrase": false,
+        "Relevation": 0,
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-12T00:16:17Z"
+    },
+    {
+        "DBID": 21232,
+        "Word": "ждать чего-то с нетерпением",
+        "Translation": "look forward to",
+        "TopicName": "temp",
+        "DateRec": "2026-11-07",
+        "Score": 1,
+        "Usersel": true,
+        "Phrase": false,
+        "Relevation": 0,
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-12T00:16:17Z"
+    },
+    {
+        "DBID": 21232,
+        "Word": "забрать, отбирать",
+        "Translation": "take away",
+        "TopicName": "temp",
+        "DateRec": "2026-11-07",
+        "Score": 1,
+        "Usersel": true,
+        "Phrase": false,
+        "Relevation": 0,
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-12T00:16:17Z"
+    }
+]
 
 ###
