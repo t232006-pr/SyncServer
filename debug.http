@@ -1,0 +1,35 @@
+@Url = https://localhost:7196
+
+POST {{Url}}/api/sync/push/topic
+Content-Type: application/json
+
+[
+    {
+        "id": 0,
+        "Name": "default topic",
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-25T20:33:25Z",
+        "DBID": 35482
+    },
+    {
+        "id": 0,
+        "Name": "фразовые глаголы",
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-25T20:34:27Z",
+        "DBID": 35482
+    },
+    {
+        "id": 0,
+        "Name": "some films",
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-25T20:36:38Z",
+        "DBID": 35482
+    },
+    {
+        "id": 0,
+        "Name": "из песен",
+        "IsDeleted": false,
+        "Modification_Time": "2026-11-25T20:36:39Z",
+        "DBID": 35482
+    }
+]
