@@ -80,14 +80,13 @@ namespace SyncServer.Migrations
                     b.Property<DateTime>("Modification_Time")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("DBID", "Modification_Time");
+                    b.HasKey("DBID", "Modification_Time", "Name");
 
                     b.HasIndex("Modification_Time");
 
