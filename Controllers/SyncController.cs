@@ -12,19 +12,7 @@ public class SyncController : ControllerBase
 
     [HttpPost("push/dict")]
     public async Task<IActionResult> PushDict([FromBody] List<Dict> items)
-    {
-        foreach (var incoming in items)
-        {
-            var existing = await _db.Dicts.FindAsync(incoming.DBID, incoming.Name, incoming.IsDeleted, incoming.TopicName);
-            if (existing == null)
-                _db.Dicts.Add(incoming);
-            else if (incoming.Modification_Time > existing.Modification_Time)
-                _db.Entry(existing).CurrentValues.SetValues(incoming);
-
-        }
-        await _db.SaveChangesAsync();
-        return Ok(new { applied = items.Count });
-    }
+        => await PushGeneric(_db.Dicts, items);
         
 
     [HttpGet("pull/dict")]
@@ -37,20 +25,8 @@ public class SyncController : ControllerBase
     }
     [HttpPost("push/topic")]
     public async Task<IActionResult> PushTopic([FromBody] List<Topic> items)
-        //=> await PushGeneric(_db.Topics, items);
-    {
-        foreach (var incoming in items)
-        {
-            var existing = await _db.Dicts.FindAsync(incoming.DBID, incoming.Name, incoming.IsDeleted);
-            if (existing == null)
-                _db.Topics.Add(incoming);
-            else if (incoming.Modification_Time > existing.Modification_Time)
-                _db.Entry(existing).CurrentValues.SetValues(incoming);
-
-        }
-        await _db.SaveChangesAsync();
-        return Ok(new { applied = items.Count });
-    }
+        => await PushGeneric(_db.Topics, items);
+  
 
     [HttpGet("pull/topic")]
     public async Task<IActionResult> PullTopic([FromQuery] uint DBID, DateTime since)
@@ -64,10 +40,22 @@ public class SyncController : ControllerBase
     // аналогично PushTopic / PullTopic
     
     private async Task<IActionResult> PushGeneric<T>(DbSet<T> set, List<T> items)
-        where T : class, ISyncTables
+    where T : class, ISyncTables
     {
+        var keyProps = _db.Model.FindEntityType(typeof(T))!.FindPrimaryKey()!.Properties;
+
         foreach (var incoming in items)
+        {
+            var entry = _db.Entry(incoming);
+            var key = keyProps.Select(p => entry.Property(p.Name).CurrentValue).ToArray();
+
+            var existing = await set.FindAsync(key);
+
+            if (existing is null)
                 set.Add(incoming);
+            else if (incoming.Modification_Time > existing.Modification_Time)
+                _db.Entry(existing).CurrentValues.SetValues(incoming);
+        }
         await _db.SaveChangesAsync();
         return Ok(new { applied = items.Count });
     }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Xml.Linq;
 
 namespace SyncServer
 {
@@ -8,8 +9,8 @@ namespace SyncServer
         {
             modelBuilder.Entity<Dict>().HasKey(d => new { d.DBID, d.Name, d.IsDeleted, d.TopicName });
             modelBuilder.Entity<Topic>().HasKey(d => new { d.DBID, d.Name, d.IsDeleted });
-
         }
+
         public SyncDBContext(DbContextOptions<SyncDBContext> options) : base(options)
         {
         }
