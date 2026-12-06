@@ -27,13 +27,16 @@ namespace SyncServer.Migrations
                     b.Property<int>("DBID")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("Modification_Time")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<string>("Name")
                         .HasColumnType("text")
                         .HasColumnName("Word")
                         .HasAnnotation("Relational:JsonPropertyName", "Word");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("TopicName")
+                        .HasColumnType("text");
 
                     b.Property<DateOnly>("DateRec")
                         .HasColumnType("date");
@@ -43,8 +46,8 @@ namespace SyncServer.Migrations
                         .HasColumnName("Score")
                         .HasAnnotation("Relational:JsonPropertyName", "Score");
 
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
+                    b.Property<DateTime?>("Modification_Time")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("Phrase")
                         .HasColumnType("boolean");
@@ -55,9 +58,6 @@ namespace SyncServer.Migrations
                     b.Property<bool>("Spot")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("TopicName")
-                        .HasColumnType("text");
-
                     b.Property<string>("Translation")
                         .IsRequired()
                         .HasColumnType("text");
@@ -65,7 +65,7 @@ namespace SyncServer.Migrations
                     b.Property<bool>("Usersel")
                         .HasColumnType("boolean");
 
-                    b.HasKey("DBID", "Modification_Time", "Name");
+                    b.HasKey("DBID", "Name", "IsDeleted", "TopicName");
 
                     b.HasIndex("Modification_Time");
 
@@ -77,16 +77,16 @@ namespace SyncServer.Migrations
                     b.Property<int>("DBID")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("Modification_Time")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<string>("Name")
                         .HasColumnType("text");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.HasKey("DBID", "Modification_Time", "Name");
+                    b.Property<DateTime?>("Modification_Time")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("DBID", "Name", "IsDeleted");
 
                     b.HasIndex("Modification_Time");
 
