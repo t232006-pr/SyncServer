@@ -6,8 +6,8 @@ namespace SyncServer
     {
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Dict>().HasKey(d => new { d.DBID, d.Modification_Time, d.Name });
-            modelBuilder.Entity<Topic>().HasKey(d => new { d.DBID, d.Modification_Time, d.Name });
+            modelBuilder.Entity<Dict>().HasKey(d => new { d.DBID, d.Name, d.IsDeleted, d.TopicName });
+            modelBuilder.Entity<Topic>().HasKey(d => new { d.DBID, d.Name, d.IsDeleted });
 
         }
         public SyncDBContext(DbContextOptions<SyncDBContext> options) : base(options)
